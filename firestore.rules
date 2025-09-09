@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /quizzes/{quizId} {
+      allow read: if true;
+      allow create, update, delete: if request.auth != null && request.auth.uid == request.resource.data.ownerUid;
+    }
+    match /quizResults/{resultId} {
+      allow create: if true;
+      allow read: if request.auth != null && request.auth.uid == resource.data.ownerUid;
+      allow update, delete: if false;
+    }
+  }
+}
+
+

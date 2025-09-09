@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { AuthProvider } from "@/contexts/AuthContext";
+import { Navbar } from "@/components/Navbar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,10 +26,21 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}> 
+        <AuthProvider>
+          <Navbar />
+          {children}
+          <footer className="mt-10 py-6 text-center text-faint glass glass-border">
+            <div className="mx-auto max-w-5xl px-4 flex items-center justify-between">
+              <p>© {new Date().getFullYear()} Quizzer</p>
+              <nav className="flex gap-4 text-sm">
+                <a className="underline" href="#">Community</a>
+                <a className="underline" href="#">Docs</a>
+                <a className="underline" href="#">Support</a>
+              </nav>
+            </div>
+          </footer>
+        </AuthProvider>
       </body>
     </html>
   );
